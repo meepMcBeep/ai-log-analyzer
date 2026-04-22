@@ -13,24 +13,26 @@ def main() -> None:
     lines = load_log_file(log_file)
     results = analyze_lines(lines)
 
-    print("=== Log Analysis Summary ===")
+    print("\n=== SUMMARY ===")
     print(f"Total lines: {results['total_lines']}")
     print(f"ERROR count: {results['error_count']}")
     print(f"WARN count: {results['warn_count']}")
+
+    print("\n=== DIAGNOSIS ===")
     print(f"Likely primary issue: {results['likely_primary_issue']}")
 
-    print("\nNotable symptoms:")
+    print("\n=== SYMPTOMS ===")
     if results["notable_symptoms"]:
         for i, symptom in enumerate(results["notable_symptoms"], start=1):
             print(f"{i}. {symptom}")
     else:
         print("None detected")
 
-    print("\nTop suspicious lines:")
+    print("\n=== EVIDENCE (Top suspicious lines) ===")
     for i, line in enumerate(results["top_suspicious_lines"], start=1):
         print(f"{i}. {line}")
 
-    print("\nRecommended checks:")
+    print("\n=== RECOMMENDED CHECKS ===")
     for i, check in enumerate(results["recommended_checks"], start=1):
         print(f"{i}. {check}")
 
