@@ -10,7 +10,6 @@ def main() -> None:
         sys.exit(1)
 
     log_file = sys.argv[1]
-
     lines = load_log_file(log_file)
     results = analyze_lines(lines)
 
@@ -18,10 +17,22 @@ def main() -> None:
     print(f"Total lines: {results['total_lines']}")
     print(f"ERROR count: {results['error_count']}")
     print(f"WARN count: {results['warn_count']}")
-    print("Top suspicious lines:")
+    print(f"Likely primary issue: {results['likely_primary_issue']}")
 
+    print("\nNotable symptoms:")
+    if results["notable_symptoms"]:
+        for i, symptom in enumerate(results["notable_symptoms"], start=1):
+            print(f"{i}. {symptom}")
+    else:
+        print("None detected")
+
+    print("\nTop suspicious lines:")
     for i, line in enumerate(results["top_suspicious_lines"], start=1):
         print(f"{i}. {line}")
+
+    print("\nRecommended checks:")
+    for i, check in enumerate(results["recommended_checks"], start=1):
+        print(f"{i}. {check}")
 
 
 if __name__ == "__main__":
